@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BaroForceTouch for Unity</title>
+<meta name="description" content="Pressure-sensitive touch for Unity on Android, using the barometer already inside the phone. Free and open source.">
+<meta property="og:title" content="BaroForceTouch for Unity">
+<meta property="og:description" content="Pressure-sensitive touch for Android games, using the phone's own barometer.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jawsawn.github.io/BaroForceTouch/">
+<meta property="og:image" content="https://jawsawn.github.io/BaroForceTouch/img/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1433'/%3E%3Cg fill='none' stroke-width='2.6'%3E%3Ccircle cx='16' cy='16' r='11' stroke='%236f86ff'/%3E%3Ccircle cx='16' cy='16' r='6.6' stroke='%23f7e463'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.8' fill='%23ff5a3c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--deep:#070d24;--field:#14205a;--ink:#f3f6ff;--soft:#b9c4ea;--line:#33438c;--l1:#7d93ff;--l2:#4fc1c6;--l3:#f7e463;--l4:#ff6a4d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(33px,4.6vw,56px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(27px,3vw,38px);font-weight:800;letter-spacing:-.01em;margin-bottom:.55em}
+h3{font-size:20px;font-weight:700;margin-bottom:.35em}
+p{margin:0 0 1em;max-width:64ch}
+a{color:var(--l3);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,#field:focus-visible{outline:3px solid var(--l3);outline-offset:3px}
+code,pre{font-family:"Red Hat Mono",ui-monospace,Consolas,monospace;font-size:.88em}
+.band{padding-block:clamp(40px,6vw,84px);padding-inline:max(5vw,18px)}
+.in{max-width:1180px;margin-inline:auto}
+.deep{background:var(--deep)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(28px,5vw,72px);align-items:start}
+
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:min(100svh,820px);background:var(--deep)}
+.say{padding:clamp(28px,4vw,56px) clamp(18px,4vw,64px) clamp(28px,4vw,56px) max(5vw,18px);align-self:center}
+.say p{font-size:19px;color:var(--soft);margin:1.1em 0 1.5em}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:700;text-decoration:none}
+.go .main{background:var(--l3);color:#141a35}.go .other{color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.say .first{font-size:15px;margin:1.6em 0 0}
+#field{position:relative;min-height:470px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#field canvas{position:absolute;inset:0;width:100%;height:100%}
+
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;padding:0 0 18px 48px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-3px;width:32px;height:32px;border-radius:50%;background:var(--field);display:grid;place-items:center;font-weight:700}
+.copy{display:flex;align-items:stretch;background:var(--deep);border-radius:8px;overflow:hidden;margin:4px 0 30px}
+.deep .copy{background:var(--field)}
+.copy code{flex:1;padding:15px 18px;overflow-x:auto;white-space:nowrap}
+.copy button,pre+button{border:0;background:var(--l3);color:#141a35;font:700 15px "Red Hat Text",system-ui,sans-serif;padding:0 20px;min-height:48px;cursor:pointer}
+pre{margin:0;background:var(--deep);padding:20px 22px;border-radius:8px 8px 0 0;overflow-x:auto;line-height:1.6}
+pre+button{width:100%;border-radius:0 0 8px 8px;background:var(--field);color:var(--ink)}
+pre b{font-weight:500;color:var(--l2)}pre i{font-style:normal;color:#93a1d6}
+
+.events{display:grid;gap:2px;margin:6px 0 0}
+.events div{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:4px 18px;padding:12px 0;border-top:1px solid var(--line)}
+.events dt{font-weight:700}.events dd{margin:0;color:var(--soft)}
+svg.press{display:block;width:100%;height:300px;margin:8px 0 12px}
+svg text{font:500 15px "Red Hat Text",system-ui,sans-serif;fill:var(--ink)}
+.phones{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.phones li{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 20px;align-items:center}
+.bar{display:block;height:26px;border-radius:0 5px 5px 0;min-width:3px}
+.phones small{grid-column:2;font-size:15px;color:var(--soft)}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.4vw,30px)}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:clamp(24px,4vw,60px)}
+figure{margin:0}.games img{width:100%;height:auto;display:block;border-radius:10px}figcaption{padding-top:10px;font-weight:700}figcaption span{display:block;font-weight:400;color:var(--soft);font-size:15px}
+.know{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 48px}
+.know p{color:var(--soft);margin:0}
+.note{color:var(--soft);font-size:15px}
+footer{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media(max-width:820px){.show{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr);min-height:0}.say{padding-inline:max(5vw,18px)}#field{min-height:0;height:min(112vw,560px)}}
+@media(max-width:560px){.events div,.phones li{grid-template-columns:minmax(0,1fr)}.phones small{grid-column:1}figcaption{font-size:15px;line-height:1.3}figcaption span{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="say">
+    <h1>Pressure-sensitive touch for Unity, from the phone’s own barometer</h1>
+    <p>Press the glass of a sealed phone and the air inside is squeezed a little. BaroForceTouch turns that into four force levels your game can react to. No extra hardware.</p>
+    <div class="go"><a class="main" href="#install">Install it</a><a class="other" href="https://github.com/jawsawn/BaroForceTouch">Code on GitHub</a></div>
+    <p class="first">To my knowledge, the first Unity package that does this. Free, open source, for Android.</p>
+  </div>
+  <div id="field" role="button" tabindex="0" aria-label="Simulated phone. Hold to press harder, let go to release."><canvas></canvas></div>
+</header>
+
+<main>
+<section class="band" id="install"><div class="in">
+  <h2>Install it from a link</h2>
+  <p>In Unity 6, open the Package Manager, choose <b>Install package from git URL</b> and paste:</p>
+  <div class="copy"><code id="url">https://github.com/jawsawn/BaroForceTouch.git</code><button type="button" data-copy="url">Copy</button></div>
+  <div class="two">
+    <div>
+      <h3>Without code</h3>
+      <ol class="steps">
+        <li>Give an object a Collider.</li>
+        <li>Add the <b>Force Touch Target</b> component.</li>
+        <li>Connect its events in the Inspector, like a button’s On Click.</li>
+      </ol>
+      <dl class="events">
+        <div><dt>On Press Start</dt><dd>a finger lands on the object</dd></div>
+        <div><dt>On Pressure Changed</dt><dd>pressure in hPa, on every new sample</dd></div>
+        <div><dt>On Level Reached</dt><dd>the press gets harder than a new level (1–4)</dd></div>
+        <div><dt>On Released</dt><dd>the finger lifts; gives the highest level</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>With code</h3>
+<pre id="code"><i>// one reading for the whole screen</i>
+<b>var</b> force = ForceTouch.EnsureInstance();
+
+force.LevelReached += level =&gt;
+    Debug.Log($"Level {level}");
+
+force.Released += press =&gt;
+    Debug.Log($"Peak {press.PeakHpa:0.00} hPa");
+
+<i>// scale the levels to this phone</i>
+force.CalibrateWithNextPresses(3);</pre><button type="button" data-copy="code">Copy the code</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="band deep"><div class="in">
+  <h2>What one press looks like</h2>
+  <p>The resting pressure is frozen when a finger lands, and only the rise above it counts. Air leaks out while you hold, and the pressure dips when the glass springs back, so the package waits a moment before it starts tracking again.</p>
+  <svg class="press" id="press" role="img" aria-label="Drawing of the pressure during one press: a fast rise through four levels, a slow fall while holding, a dip after release and a return to rest."></svg>
+  <p class="note">A drawing of the typical shape, not a recording.</p>
+</div></section>
+
+<section class="band"><div class="in two">
+  <div>
+    <h2>Which phones respond</h2>
+    <p>You need Android, a barometer and a sealed, water-resistant body. I measured these four with a separate test app.</p>
+    <p>Even good phones differ a lot, so ask players for three firm presses. The levels are scaled to them and saved on the phone.</p>
+  </div>
+  <ul class="phones">
+    <li><b>Galaxy S24 Ultra</b><span class="bar" style="width:100%;background:var(--l4)"></span><small>Strong. 25 readings a second.</small></li>
+    <li><b>Galaxy S24 FE</b><span class="bar" style="width:48%;background:var(--l3)"></span><small>Good. 12.5 readings a second.</small></li>
+    <li><b>Galaxy S8 Plus</b><span class="bar" style="width:4%;background:var(--l2)"></span><small>Very weak. Needs lower limits in the component.</small></li>
+    <li><b>Galaxy Note 5</b><span class="bar" style="width:0;background:var(--l1)"></span><small>No usable response. Its body is not sealed.</small></li>
+  </ul>
+</div></section>
+
+<section class="band deep"><div class="in show">
+  <div><h2>Games I made with it</h2>
+  <p>These are my own demo games, with Turkish menus.</p><p>The package comes with two smaller samples you can open and change: Press To Jump and Bubble Wrap.</p></div>
+  <div class="games">
+    <figure><img src="img/jump.webp" alt="A teal ball below four coloured bars and a pressure meter" loading="lazy"><figcaption>Baro Zıpla<span>A harder press jumps higher.</span></figcaption></figure>
+    <figure><img src="img/bubbles.webp" alt="A sheet of blue, green, yellow and red bubbles, some popped" loading="lazy"><figcaption>Balon Patlat<span>Each colour needs its own force.</span></figcaption></figure>
+    <figure><img src="img/jelly.webp" alt="A teal jelly ball with a dent where it is pressed" loading="lazy"><figcaption>Jöle Top<span>Press deeper, dent deeper.</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Know this before you build on it</h2>
+  <div class="know">
+    <div><h3>It is not a scale</h3><p>Readings are air pressure in hPa, not newtons.</p></div>
+    <div><h3>Position matters</h3><p>The middle of the screen usually reads higher than the edges. The package does not correct for that.</p></div>
+    <div><h3>Long holds fade</h3><p>The reading drops as air leaks out. Hold Peak keeps the hardest moment.</p></div>
+    <div><h3>Fingers share one reading</h3><p>A phone has one barometer, so every pressed object gets the same pressure.</p></div>
+    <div><h3>Other pressure counts too</h3><p>Squeezing the phone, a case, wind or a lift can change the reading.</p></div>
+    <div><h3>You can test in the Editor</h3><p>Without a barometer, pressure grows with the time you hold the mouse button.</p></div>
+  </div>
+</div></section>
+</main>
+<div class="band deep" style="padding-block:28px"><footer class="in"><span>© 2026 jawsawn. MIT licence, also for commercial games.</span><a href="https://github.com/jawsawn/BaroForceTouch">github.com/jawsawn/BaroForceTouch</a></footer></div>
+
+<script>
+{
+const LV=[.10,.25,.45,.70], COL=['#7d93ff','#4fc1c6','#f7e463','#ff6a4d'], $=s=>document.querySelector(s);
+const level=p=>LV.filter(l=>p>=l).length;
+
+// ---- the simulated phone: isobars gather under the finger
+const box=$('#field'), cv=box.firstElementChild, g=cv.getContext('2d');
+let W=0,H=0,phone,fx,fy,held=false,force=0,air=0,peak=0,touched=false,trace=[],last=0,raf=0;
+const N=54;
+function size(){
+  const d=Math.min(devicePixelRatio||1,2); W=box.clientWidth; H=box.clientHeight;
+  cv.width=W*d; cv.height=H*d; g.setTransform(d,0,0,d,0,0);
+  const h=Math.min(H*.86,W*1.5), w=h*.49; phone={x:(W-w)/2,y:(H-h)/2,w,h};
+  if(!touched){fx=phone.x+w*.56;fy=phone.y+h*.4}
+  draw();
+}
+function field(x,y){ // height of the pressure map at one point
+  const s=phone.w*.42, dx=(x-fx)/s, dy=(y-fy)/s;
+  return 1.3*Math.sin(x/W*2.3+.6)+1.1*Math.cos(y/H*2.7-.4)+.35*Math.sin((x+y)/W*4)+air*11*Math.exp(-(dx*dx+dy*dy)/2);
+}
+function map(){
+  const rows=Math.round(N*H/W), v=[];
+  for(let j=0;j<=rows;j++){v[j]=[];for(let i=0;i<=N;i++)v[j][i]=field(i*W/N,j*H/rows)}
+  return v;
+}
+function contours(v,style){
+  const cols=N, rows=v.length-1, cw=W/cols, ch=H/rows;
+  for(let k=-3;k<=12;k+=.5){
+    g.beginPath();
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+      const a=v[j][i]-k,b=v[j][i+1]-k,c=v[j+1][i+1]-k,d=v[j+1][i]-k,p=[];
+      if(a*b<0)p.push([i+a/(a-b),j]); if(b*c<0)p.push([i+1,j+b/(b-c)]);
+      if(d*c<0)p.push([i+d/(d-c),j+1]); if(a*d<0)p.push([i,j+a/(a-d)]);
+      for(let q=0;q+1<p.length;q+=2){g.moveTo(p[q][0]*cw,p[q][1]*ch);g.lineTo(p[q+1][0]*cw,p[q+1][1]*ch)}
+    }
+    style(k); g.stroke();
+  }
+}
+function draw(){
+  if(!W)return;
+  g.fillStyle='#101a48'; g.fillRect(0,0,W,H);
+  const lv=level(air), hot=lv?COL[lv-1]:'#8fa2ff';
+  g.lineCap='round'; const v=map();
+  contours(v,k=>{g.lineWidth=1.3; g.strokeStyle='#33479c'});
+  const {x,y,w,h}=phone, r=w*.13;
+  g.save(); g.beginPath(); g.roundRect(x,y,w,h,r); g.fillStyle='#070d24'; g.fill(); g.clip();
+  if(air>.01){const s=g.createRadialGradient(fx,fy,0,fx,fy,w*(.35+.55*Math.min(air,1)));s.addColorStop(0,hot+'aa');s.addColorStop(1,hot+'00');g.fillStyle=s;g.fillRect(x,y,w,h)}
+  contours(v,k=>{g.lineWidth=k>2.5?2.2:1.5; g.strokeStyle=k>2.5?hot:'#5a70cf'});
+  // the last seconds as a chart at the bottom of the screen
+  const ch=h*.2, cy=y+h-ch-w*.09, cx=x+w*.09, cw=w*.82, Y=p=>cy+ch-(p+.12)/1.12*ch;
+  g.fillStyle='#070d24e6'; g.beginPath(); g.roundRect(cx-w*.03,cy-w*.02,cw+w*.06,ch+w*.05,8); g.fill();
+  LV.forEach((l,i)=>{g.strokeStyle=COL[i]+'99';g.lineWidth=1;g.setLineDash([3,5]);g.beginPath();g.moveTo(cx,Y(l));g.lineTo(cx+cw,Y(l));g.stroke()});
+  g.setLineDash([]); g.lineWidth=2.6; g.strokeStyle='#f3f6ff'; g.lineJoin='round'; g.beginPath();
+  const now=trace.length?trace[trace.length-1][0]:0;
+  trace.forEach(([t,p],i)=>{const X=cx+cw*(1-(now-t)/5); i?g.lineTo(X,Y(p)):g.moveTo(X,Y(p))}); g.stroke();
+  g.fillStyle='#f3f6ff'; g.textAlign='center'; g.textBaseline='alphabetic';
+  g.font=`800 ${w*.155}px "Red Hat Display",system-ui,sans-serif`; g.strokeStyle='#070d24cc'; g.lineWidth=w*.05; g.strokeText('Level '+lv,x+w/2,y+w*.31); g.fillText('Level '+lv,x+w/2,y+w*.31);
+  g.font=`500 ${Math.max(13,w*.062)}px "Red Hat Text",system-ui,sans-serif`; g.fillStyle='#c9d3f5';
+  const now2=`${Math.max(0,air).toFixed(2)} hPa above rest`; g.lineWidth=w*.03; g.strokeText(now2,x+w/2,y+w*.42); g.fillText(now2,x+w/2,y+w*.42);
+  g.restore();
+  g.lineWidth=5; g.strokeStyle='#8c9bd4'; g.beginPath(); g.roundRect(x,y,w,h,r); g.stroke();
+  g.lineWidth=held?4:2.5; g.strokeStyle='#ffffff'; g.beginPath(); g.arc(fx,fy,w*(.1+.03*Math.min(force,1)),0,7); g.stroke();
+  g.textAlign='center';
+  const msg=held?'Keep holding to press harder':'Simulation: press and hold the phone';
+  g.font='500 15px "Red Hat Text",system-ui,sans-serif'; const tw=g.measureText(msg).width;
+  const by=Math.min(H-14,y+h+Math.max(20,(H-y-h)/2+5));
+  g.fillStyle='#070d24'; g.beginPath(); g.roundRect(W/2-tw/2-14,by-20,tw+28,30,15); g.fill(); g.fillStyle='#f3f6ff'; g.fillText(msg,W/2,by);
+}
+function tick(t){
+  const dt=Math.min(.05,(t-last)/1000||.016); last=t;
+  const before=force; force=held?Math.min(1,force+dt*.62):Math.max(0,force-dt*9);
+  air+=(force-before)-air*dt/3.2; // squeeze minus leak: fades while held, dips after release
+  peak=Math.max(peak,air); trace.push([t/1000,air]); while(trace.length&&trace[0][0]<t/1000-5)trace.shift();
+  draw();
+  raf=held||force>0||Math.abs(air)>.004||trace.some(p=>Math.abs(p[1])>.004)?requestAnimationFrame(tick):0;
+}
+function press(x,y){
+  if(!touched){touched=true;air=force=0;trace=[]}
+  held=true; fx=Math.max(phone.x+8,Math.min(phone.x+phone.w-8,x)); fy=Math.max(phone.y+8,Math.min(phone.y+phone.h-8,y));
+  if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}
+}
+const at=e=>{const b=box.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]}, up=()=>{held=false};
+box.addEventListener('pointerdown',e=>{const[x,y]=at(e);if(x<phone.x-20||x>phone.x+phone.w+20)return;box.setPointerCapture(e.pointerId);press(x,y)});
+box.addEventListener('pointermove',e=>{if(held)press(...at(e))});
+['pointerup','pointercancel','lostpointercapture','blur'].forEach(n=>box.addEventListener(n,up));
+box.addEventListener('contextmenu',e=>e.preventDefault());
+box.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!held)press(fx,fy)}});
+box.addEventListener('keyup',up);
+// first view: a press already under way
+for(let i=0,a=0;i<=120;i++){const t=i/24;a=t<3.2?0:Math.min(.58,(t-3.2)*.42)*Math.exp(-(t-3.2)/14);trace.push([t,a]);air=a} force=.5;
+const sizes=new ResizeObserver(size); sizes.observe(box);
+if(document.fonts)document.fonts.ready.then(draw);
+
+// ---- one press, drawn at its real size so the labels stay readable
+const names=['1 light','2 medium','3 firm','4 hard'], svg=$('#press');
+function drawPress(){
+  const w=svg.clientWidth, h=Math.max(270,Math.min(400,w*.36)), X=t=>3+t*(w-6)/4.8, Y=p=>h*.73-p*h*.7, pts=[];
+  for(let i=0;i<=480;i++){const t=i/100;
+    const p=t<.8?0:t<1.35?.9*Math.sin((t-.8)/.55*Math.PI/2):t<2.9?.9*Math.exp(-(t-1.35)/2.6):t<3.02?.9*Math.exp(-1.55/2.6)-(t-2.9)/.12*.74:-.244*Math.exp(-(t-3.02)/.42);
+    pts.push(X(t).toFixed(1)+','+Y(p).toFixed(1))}
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`); svg.style.height=h+'px';
+  svg.innerHTML=
+    `<rect x="${X(.8)}" y="0" width="${X(2.9)-X(.8)}" height="${h}" fill="#14205a"/>`+
+    LV.map((l,i)=>`<line x1="0" x2="${w}" y1="${Y(l)}" y2="${Y(l)}" stroke="${COL[i]}" stroke-width="1.5" stroke-dasharray="4 7"/><text x="${w-2}" y="${Y(l)-6}" text-anchor="end" style="fill:${COL[i]}">${names[i]}</text>`).join('')+
+    `<line x1="0" x2="${w}" y1="${Y(0)}" y2="${Y(0)}" stroke="#8c9bd4"/>`+
+    `<polyline points="${pts.join(' ')}" fill="none" stroke="#f3f6ff" stroke-width="${w<600?3.5:5}" stroke-linejoin="round" stroke-linecap="round"/>`+
+    `<text x="3" y="${Y(0)+22}">at rest</text><text x="${X(.8)+8}" y="${h-12}">finger down</text><text x="${X(1.62)}" y="${Y(.9)+4}">air leaks out slowly</text><text x="${w-2}" y="${h-12}" text-anchor="end">dip after release</text>`;
+}
+const presses=new ResizeObserver(drawPress); presses.observe(svg.parentElement);
+
+// ---- copy buttons
+document.querySelectorAll('[data-copy]').forEach(b=>{const label=b.textContent;b.onclick=async()=>{
+  try{await navigator.clipboard.writeText($('#'+b.dataset.copy).textContent);b.textContent='Copied'}
+  catch{const r=document.createRange();r.selectNodeContents($('#'+b.dataset.copy));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Selected, press Ctrl+C'}
+  setTimeout(()=>b.textContent=label,1800)}});
+}
+</script>
+</body>
+</html>
