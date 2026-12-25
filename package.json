@@ -1,0 +1,32 @@
+{
+  "name": "com.jawsawn.baroforcetouch",
+  "version": "1.0.0",
+  "displayName": "BaroForceTouch",
+  "description": "Pressure-sensitive touch for Android phones, using the barometer that is already inside. Four force levels, no extra hardware, no code needed.",
+  "unity": "6000.0",
+  "keywords": ["force touch", "pressure", "barometer", "haptics", "input", "android", "mobile"],
+  "author": { "name": "jawsawn", "url": "https://github.com/jawsawn" },
+  "license": "MIT",
+  "documentationUrl": "https://jawsawn.github.io/BaroForceTouch/",
+  "changelogUrl": "https://github.com/jawsawn/BaroForceTouch/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/jawsawn/BaroForceTouch/blob/main/LICENSE.md",
+  "dependencies": {
+    "com.unity.inputsystem": "1.11.0",
+    "com.unity.ugui": "2.0.0",
+    "com.unity.modules.androidjni": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.physics2d": "1.0.0"
+  },
+  "samples": [
+    {
+      "displayName": "Press To Jump",
+      "description": "One script: press to squash the ball, let go to jump. Harder press, higher jump. Includes calibration.",
+      "path": "Samples~/PressToJump"
+    },
+    {
+      "displayName": "Bubble Wrap",
+      "description": "Every bubble is its own Force Touch Target and pops at its own force level.",
+      "path": "Samples~/BubbleWrap"
+    }
+  ]
+}

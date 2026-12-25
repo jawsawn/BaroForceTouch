@@ -1,0 +1,9 @@
+{
+    "name": "BaroForceTouch.Tests",
+    "rootNamespace": "BaroForceTouch.Tests",
+    "references": [ "BaroForceTouch", "Unity.InputSystem", "UnityEngine.TestRunner" ],
+    "overrideReferences": true,
+    "precompiledReferences": [ "nunit.framework.dll" ],
+    "autoReferenced": false,
+    "defineConstraints": [ "UNITY_INCLUDE_TESTS" ]
+}

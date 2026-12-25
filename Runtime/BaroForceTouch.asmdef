@@ -1,0 +1,8 @@
+{
+    "name": "BaroForceTouch",
+    "rootNamespace": "BaroForceTouch",
+    "references": [ "Unity.InputSystem", "UnityEngine.UI" ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "autoReferenced": true
+}
